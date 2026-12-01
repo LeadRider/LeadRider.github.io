@@ -1,1676 +1,534 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LeadRider | Backend Developer</title>
-    <!-- Favicon для всех браузеров -->
-    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/LeadRider/leadrider.github.io/main/icon.png">
-    <link rel="shortcut icon" href="https://raw.githubusercontent.com/LeadRider/leadrider.github.io/main/icon.png">
-    <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/LeadRider/leadrider.github.io/main/icon.png">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary-color: #dc2626;
-            --primary-dark: #b91c1c;
-            --primary-light: #f87171;
-            --secondary-color: #1f2937;
-            --dark-bg: #000000;
-            --dark-card: #111111;
-            --dark-border: #333333;
-            --text-primary: #ffffff;
-            --text-secondary: #d1d5db;
-            --accent-color: #ef4444;
-            --success-color: #10b981;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--dark-bg);
-            color: var(--text-primary);
-            line-height: 1.6;
-            background-image: 
-                radial-gradient(circle at 15% 50%, rgba(220, 38, 38, 0.05) 0%, transparent 20%),
-                radial-gradient(circle at 85% 30%, rgba(220, 38, 38, 0.05) 0%, transparent 20%),
-                radial-gradient(circle at 50% 80%, rgba(220, 38, 38, 0.03) 0%, transparent 25%);
-            overflow-x: hidden;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            background-color: rgba(0, 0, 0, 0.95);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            border-bottom: 1px solid var(--dark-border);
-            transform: translateY(0);
-            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.4s;
-        }
-
-        header.hidden {
-            transform: translateY(-100%);
-        }
-
-        header.scrolled {
-            background-color: rgba(0, 0, 0, 0.98);
-            box-shadow: 0 5px 20px rgba(220, 38, 38, 0.1);
-        }
-
-        .nav-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 0;
-        }
-
-        .logo {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--primary-color);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            transition: transform 0.3s;
-        }
-
-        .logo:hover {
-            transform: scale(1.05);
-        }
-
-        .logo i {
-            margin-right: 8px;
-            color: var(--primary-light);
-        }
-
-        .nav-links {
-            display: flex;
-            list-style: none;
-        }
-
-        .nav-links li {
-            margin-left: 30px;
-            position: relative;
-        }
-
-        .nav-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s;
-            font-size: 1rem;
-            padding: 5px 0;
-        }
-
-        .nav-links a:hover {
-            color: var(--primary-color);
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -2px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background-color: var(--primary-color);
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        .mobile-menu-btn {
-            display: none;
-            background: none;
-            border: none;
-            color: var(--text-primary);
-            font-size: 1.5rem;
-            cursor: pointer;
-            transition: transform 0.3s;
-        }
-
-        .mobile-menu-btn:hover {
-            transform: scale(1.1);
-        }
-
-        .parallax-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -2;
-            background: 
-                radial-gradient(circle at 20% 30%, rgba(220, 38, 38, 0.07) 0%, transparent 25%),
-                radial-gradient(circle at 80% 70%, rgba(220, 38, 38, 0.05) 0%, transparent 25%),
-                radial-gradient(circle at 40% 85%, rgba(220, 38, 38, 0.04) 0%, transparent 25%);
-            animation: parallaxMove 20s infinite alternate ease-in-out;
-        }
-
-        @keyframes parallaxMove {
-            0% {
-                transform: translate(0, 0) scale(1);
-            }
-            100% {
-                transform: translate(-30px, -30px) scale(1.02);
-            }
-        }
-
-        #particles-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        .hero {
-            padding: 180px 0 120px;
-            text-align: center;
-            position: relative;
-            opacity: 0;
-            transform: translateY(30px);
-            animation: fadeUp 1s forwards 0.3s;
-        }
-
-        @keyframes fadeUp {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 300px;
-            height: 300px;
-            background: radial-gradient(circle, rgba(220, 38, 38, 0.15) 0%, transparent 70%);
-            z-index: -1;
-            animation: pulse 4s infinite alternate;
-        }
-
-        @keyframes pulse {
-            0% {
-                opacity: 0.3;
-                transform: translate(-50%, -50%) scale(1);
-            }
-            100% {
-                opacity: 0.5;
-                transform: translate(-50%, -50%) scale(1.1);
-            }
-        }
-
-        .hero h1 {
-            font-size: 3.5rem;
-            font-weight: 700;
-            margin-bottom: 40px;
-            line-height: 1.3;
-        }
-
-        .hero h1 span {
-            color: var(--primary-color);
-            position: relative;
-            display: inline-block;
-            padding-bottom: 12px;
-        }
-
-        .hero h1 span::after {
-            content: '';
-            position: absolute;
-            bottom: 8px;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
-        }
-
-        .hero p {
-            font-size: 1.3rem;
-            color: var(--text-secondary);
-            max-width: 700px;
-            margin: 0 auto 40px;
-            line-height: 1.6;
-            padding-top: 20px;
-        }
-
-        .highlight {
-            color: var(--primary-light);
-            font-weight: 600;
-            text-shadow: 0 0 10px rgba(220, 38, 38, 0.3);
-        }
-
-        .section {
-            padding: 100px 0;
-            opacity: 0;
-            transform: translateY(50px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
-        }
-
-        .section.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .section-title {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 20px;
-            text-align: center;
-            position: relative;
-            display: block;
-        }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100px;
-            height: 3px;
-            background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
-            border-radius: 3px;
-        }
-
-        .section-subtitle {
-            color: var(--text-secondary);
-            text-align: center;
-            max-width: 700px;
-            margin: 0 auto 60px;
-            font-size: 1.1rem;
-        }
-
-        .skills-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 30px;
-            margin-top: 50px;
-        }
-
-        .skill-category {
-            background-color: var(--dark-card);
-            border-radius: 12px;
-            padding: 30px;
-            border: 1px solid var(--dark-border);
-            transition: transform 0.3s, box-shadow 0.3s;
-            position: relative;
-            overflow: hidden;
-            opacity: 0;
-            transform: translateY(20px);
-        }
-
-        .skill-category.animate {
-            animation: slideUp 0.6s forwards;
-        }
-
-        @keyframes slideUp {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .skill-category:nth-child(1).animate {
-            animation-delay: 0.2s;
-        }
-
-        .skill-category:nth-child(2).animate {
-            animation-delay: 0.4s;
-        }
-
-        .skill-category::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
-        }
-
-        .skill-category:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(220, 38, 38, 0.15);
-        }
-
-        .skill-category h3 {
-            font-size: 1.5rem;
-            margin-bottom: 25px;
-            display: flex;
-            align-items: center;
-        }
-
-        .skill-category h3 i {
-            margin-right: 12px;
-            color: var(--primary-color);
-        }
-
-        .skills-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        .skill-item {
-            background-color: rgba(220, 38, 38, 0.1);
-            color: var(--primary-light);
-            padding: 10px 20px;
-            border-radius: 50px;
-            font-weight: 500;
-            border: 1px solid rgba(220, 38, 38, 0.3);
-            display: flex;
-            align-items: center;
-            transition: all 0.3s;
-            transform: scale(0.95);
-        }
-
-        .skill-item.animate {
-            animation: popIn 0.4s forwards;
-        }
-
-        @keyframes popIn {
-            to {
-                transform: scale(1);
-            }
-        }
-
-        .skill-item:hover {
-            background-color: rgba(220, 38, 38, 0.2);
-            transform: scale(1.05);
-            box-shadow: 0 5px 15px rgba(220, 38, 38, 0.2);
-        }
-
-        .skill-item i {
-            margin-right: 8px;
-        }
-
-        .skill-item.backend {
-            background-color: rgba(220, 38, 38, 0.1);
-            color: var(--primary-light);
-            border-color: rgba(220, 38, 38, 0.3);
-        }
-
-        .skill-item.frontend {
-            background-color: rgba(185, 28, 28, 0.1);
-            color: #fca5a5;
-            border-color: rgba(185, 28, 28, 0.3);
-        }
-
-        .skill-item.telegram {
-            background-color: rgba(239, 68, 68, 0.1);
-            color: #f87171;
-            border-color: rgba(239, 68, 68, 0.3);
-        }
-
-        /* Projects Section */
-        .projects-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 30px;
-            margin-top: 50px;
-        }
-
-        .project-card {
-            background-color: var(--dark-card);
-            border-radius: 12px;
-            padding: 30px;
-            border: 1px solid var(--dark-border);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            overflow: hidden;
-            opacity: 0;
-            transform: translateY(20px);
-        }
-
-        .project-card.animate {
-            animation: slideUp 0.6s forwards;
-        }
-
-        .project-card:nth-child(1).animate {
-            animation-delay: 0.1s;
-        }
-
-        .project-card:nth-child(2).animate {
-            animation-delay: 0.2s;
-        }
-
-        .project-card:nth-child(3).animate {
-            animation-delay: 0.3s;
-        }
-
-        .project-card:nth-child(4).animate {
-            animation-delay: 0.4s;
-        }
-
-        .project-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
-        }
-
-        .project-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 15px 30px rgba(220, 38, 38, 0.2);
-        }
-
-        .project-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 20px;
-        }
-
-        .project-title {
-            font-size: 1.4rem;
-            font-weight: 600;
-            color: var(--text-primary);
-            line-height: 1.4;
-        }
-
-        .project-links {
-            display: flex;
-            gap: 10px;
-            margin-left: 15px;
-        }
-
-        .project-link {
-            color: var(--text-secondary);
-            font-size: 1.2rem;
-            transition: all 0.3s;
-            flex-shrink: 0;
-        }
-
-        .project-link:hover {
-            color: var(--primary-color);
-            transform: scale(1.1);
-        }
-
-        .project-description {
-            color: var(--text-secondary);
-            line-height: 1.6;
-            margin-bottom: 25px;
-            font-size: 0.95rem;
-        }
-
-        .project-tech {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 20px;
-        }
-
-        .tech-tag {
-            background-color: rgba(220, 38, 38, 0.1);
-            color: var(--primary-light);
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            border: 1px solid rgba(220, 38, 38, 0.2);
-        }
-
-        .telegram-section {
-            background-color: var(--dark-card);
-            border-radius: 16px;
-            padding: 60px;
-            margin-top: 40px;
-            border: 1px solid var(--dark-border);
-            position: relative;
-            overflow: hidden;
-            opacity: 0;
-            transform: translateX(-20px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
-        }
-
-        .telegram-section.visible {
-            opacity: 1;
-            transform: translateX(0);
-        }
-
-        .telegram-section::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
-        }
-
-        .telegram-content {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 40px;
-        }
-
-        .telegram-text {
-            flex: 1;
-            min-width: 300px;
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-
-        .telegram-text.animate {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .telegram-stack {
-            flex: 1;
-            min-width: 300px;
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.6s ease 0.3s, transform 0.6s ease 0.3s;
-        }
-
-        .telegram-stack.animate {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .telegram-text h3 {
-            font-size: 1.8rem;
-            margin-bottom: 20px;
-            color: var(--primary-light);
-        }
-
-        .telegram-stack h4 {
-            font-size: 1.4rem;
-            margin-bottom: 20px;
-            color: var(--text-primary);
-        }
-
-        .stack-category {
-            margin-bottom: 30px;
-        }
-
-        .stack-category h5 {
-            font-size: 1.1rem;
-            margin-bottom: 12px;
-            color: var(--text-secondary);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .terminal-section {
-            padding: 80px 0;
-        }
-
-        .terminal {
-            background-color: var(--dark-card);
-            border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid var(--dark-border);
-            max-width: 800px;
-            margin: 0 auto;
-            transform: translateY(20px);
-            opacity: 0;
-            transition: all 0.8s ease;
-        }
-
-        .terminal.visible {
-            transform: translateY(0);
-            opacity: 1;
-        }
-
-        .terminal-header {
-            background-color: #222;
-            padding: 15px 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 1px solid var(--dark-border);
-        }
-
-        .terminal-buttons {
-            display: flex;
-            gap: 8px;
-        }
-
-        .terminal-btn {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            display: inline-block;
-        }
-
-        .terminal-btn.red { background-color: #ff5f56; }
-        .terminal-btn.yellow { background-color: #ffbd2e; }
-        .terminal-btn.green { background-color: #27ca3f; }
-
-        .terminal-title {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            font-family: monospace;
-        }
-
-        .terminal-body {
-            padding: 25px;
-            font-family: 'Courier New', monospace;
-            height: 200px;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .terminal-line {
-            display: flex;
-            align-items: center;
-            margin-bottom: 10px;
-        }
-
-        .prompt {
-            color: var(--primary-color);
-            margin-right: 10px;
-            font-weight: bold;
-        }
-
-        .command {
-            color: var(--text-primary);
-        }
-
-        .terminal-output {
-            color: var(--success-color);
-            margin-bottom: 15px;
-            opacity: 0;
-            transform: translateX(-10px);
-            transition: all 0.5s ease;
-            word-break: break-word;
-        }
-
-        .terminal-output.show {
-            opacity: 1;
-            transform: translateX(0);
-        }
-
-        .typing {
-            position: relative;
-        }
-
-        .typing::after {
-            content: '|';
-            position: absolute;
-            right: -5px;
-            animation: blink 1s infinite;
-            color: var(--primary-color);
-        }
-
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
-        }
-
-        .contact-section {
-            padding: 100px 0 150px;
-            text-align: center;
-            opacity: 0;
-            transform: translateY(50px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
-        }
-
-        .contact-section.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .contact-section h2 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 20px;
-            text-align: center;
-            position: relative;
-            display: block;
-        }
-
-        .contact-section h2::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100px;
-            height: 3px;
-            background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
-            border-radius: 3px;
-        }
-
-        .contact-subtitle {
-            color: var(--text-secondary);
-            text-align: center;
-            max-width: 700px;
-            margin: 0 auto 60px;
-            font-size: 1.1rem;
-        }
-
-        .contact-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin-top: 50px;
-        }
-
-        .contact-info {
-            background-color: var(--dark-card);
-            border-radius: 16px;
-            padding: 60px;
-            border: 1px solid var(--dark-border);
-            max-width: 600px;
-            width: 100%;
-            position: relative;
-            overflow: hidden;
-            opacity: 0;
-            transform: scale(0.95);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-
-        .contact-info.animate {
-            opacity: 1;
-            transform: scale(1);
-        }
-
-        .contact-info::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
-        }
-
-        .contact-info h3 {
-            font-size: 1.8rem;
-            margin-bottom: 40px;
-            color: var(--primary-color);
-        }
-
-        .contact-items {
-            display: flex;
-            flex-direction: column;
-            gap: 30px;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transform: translateX(-20px);
-        }
-
-        .contact-item:nth-child(1).animate {
-            animation: slideInRight 0.5s forwards 0.2s;
-        }
-
-        .contact-item:nth-child(2).animate {
-            animation: slideInRight 0.5s forwards 0.4s;
-        }
-
-        @keyframes slideInRight {
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        .contact-item i {
-            width: 60px;
-            height: 60px;
-            background-color: rgba(220, 38, 38, 0.1);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-right: 20px;
-            color: var(--primary-color);
-            font-size: 1.5rem;
-            transition: all 0.3s;
-            position: relative;
-            flex-shrink: 0;
-        }
-
-        .contact-item:first-child i {
-            animation: telegramPulse 2s infinite;
-        }
-
-        @keyframes telegramPulse {
-            0% {
-                box-shadow: 0 0 0 0 rgba(0, 136, 204, 0.4);
-            }
-            70% {
-                box-shadow: 0 0 0 10px rgba(0, 136, 204, 0);
-            }
-            100% {
-                box-shadow: 0 0 0 0 rgba(0, 136, 204, 0);
-            }
-        }
-
-        .contact-item:hover i {
-            background-color: rgba(220, 38, 38, 0.2);
-            transform: scale(1.1);
-        }
-
-        .contact-item-content {
-            text-align: left;
-            flex: 1;
-            min-width: 0;
-        }
-
-        .contact-item-content p {
-            color: var(--text-secondary);
-            margin-bottom: 5px;
-            font-size: 0.9rem;
-        }
-
-        .contact-item-content a {
-            color: var(--text-primary);
-            text-decoration: none;
-            font-size: 1.2rem;
-            font-weight: 600;
-            transition: color 0.3s;
-            position: relative;
-            word-break: break-all;
-            overflow-wrap: break-word;
-            display: inline-block;
-            max-width: 100%;
-        }
-
-        .contact-item-content a::after {
-            content: '';
-            position: absolute;
-            bottom: -2px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background-color: var(--primary-color);
-            transition: width 0.3s ease;
-        }
-
-        .contact-item-content a:hover {
-            color: var(--primary-color);
-        }
-
-        .contact-item-content a:hover::after {
-            width: 100%;
-        }
-
-        footer {
-            background-color: rgba(0, 0, 0, 0.95);
-            border-top: 1px solid var(--dark-border);
-            padding: 30px 0;
-            text-align: center;
-            position: relative;
-        }
-
-        footer::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
-        }
-
-        .copyright {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-        }
-
-        .copyright p {
-            position: relative;
-            display: inline-block;
-        }
-
-        .copyright p::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 100%;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
-        }
-
-        @media (max-width: 992px) {
-            .hero h1 {
-                font-size: 2.8rem;
-            }
-
-            .section-title, .contact-section h2 {
-                font-size: 2.2rem;
-            }
-            
-            .terminal-body {
-                height: 180px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .mobile-menu-btn {
-                display: block;
-            }
-
-            .nav-links {
-                position: fixed;
-                top: 80px;
-                left: 0;
-                width: 100%;
-                background-color: rgba(0, 0, 0, 0.98);
-                flex-direction: column;
-                padding: 20px;
-                transform: translateY(-100%);
-                opacity: 0;
-                visibility: hidden;
-                transition: all 0.3s ease;
-                border-bottom: 1px solid var(--dark-border);
-            }
-
-            .nav-links.active {
-                transform: translateY(0);
-                opacity: 1;
-                visibility: visible;
-            }
-
-            .nav-links li {
-                margin: 15px 0;
-            }
-
-            .hero {
-                padding: 150px 0 80px;
-            }
-
-            .hero h1 {
-                font-size: 2.4rem;
-                margin-bottom: 30px;
-            }
-
-            .hero p {
-                font-size: 1.1rem;
-                padding-top: 15px;
-            }
-
-            .section {
-                padding: 80px 0;
-            }
-
-            .projects-container {
-                grid-template-columns: 1fr;
-            }
-            
-            .project-card {
-                padding: 25px;
-            }
-
-            .telegram-section {
-                padding: 40px;
-            }
-
-            .contact-info {
-                padding: 40px;
-            }
-            
-            .terminal-body {
-                height: 160px;
-            }
-        }
-
-        @media (max-width: 576px) {
-            .hero h1 {
-                font-size: 2rem;
-                margin-bottom: 25px;
-            }
-
-            .hero h1 span::after {
-                bottom: 6px;
-            }
-
-            .section-title, .contact-section h2 {
-                font-size: 1.8rem;
-            }
-
-            .skills-container {
-                grid-template-columns: 1fr;
-            }
-
-            .project-card {
-                padding: 20px;
-            }
-
-            .project-title {
-                font-size: 1.2rem;
-            }
-
-            .project-description {
-                font-size: 0.9rem;
-            }
-
-            .telegram-section {
-                padding: 30px 20px;
-            }
-
-            .contact-info {
-                padding: 30px 20px;
-            }
-
-            .contact-item {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .contact-item i {
-                margin-right: 0;
-                margin-bottom: 15px;
-            }
-
-            .contact-item-content {
-                text-align: center;
-                width: 100%;
-            }
-            
-            .contact-item-content a {
-                font-size: 1rem;
-                word-break: break-word;
-            }
-            
-            .terminal-body {
-                height: 140px;
-                padding: 20px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="LeadRider — Python backend developer and JavaScript frontend enthusiast.">
+  <title>LeadRider | Backend Developer</title>
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/LeadRider/leadrider.github.io/main/icon.png">
+  <link rel="shortcut icon" href="https://raw.githubusercontent.com/LeadRider/leadrider.github.io/main/icon.png">
+  <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/LeadRider/leadrider.github.io/main/icon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color:#dc2626; --primary-dark:#b91c1c; --primary-light:#f87171;
+      --dark-bg:#000; --dark-card:#111; --dark-border:#333;
+      --text-primary:#fff; --text-secondary:#d1d5db; --success-color:#10b981;
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{font-family:Inter,sans-serif;background:var(--dark-bg);color:var(--text-primary);line-height:1.6;overflow-x:hidden;
+      background-image:radial-gradient(circle at 15% 50%,rgba(220,38,38,.05) 0%,transparent 20%),radial-gradient(circle at 85% 30%,rgba(220,38,38,.05) 0%,transparent 20%),radial-gradient(circle at 50% 80%,rgba(220,38,38,.03) 0%,transparent 25%)}
+    a{color:inherit}
+    .container{max-width:1200px;margin:auto;padding:0 20px}
+    header{position:fixed;top:0;left:0;width:100%;background:rgba(0,0,0,.95);backdrop-filter:blur(10px);z-index:1000;border-bottom:1px solid var(--dark-border);transition:transform .4s,background-color .4s}
+    header.hidden{transform:translateY(-100%)}
+    header.scrolled{background:rgba(0,0,0,.98);box-shadow:0 5px 20px rgba(220,38,38,.1)}
+    .nav-container{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+    .logo{font-size:1.8rem;font-weight:700;color:var(--primary-color);text-decoration:none;display:flex;align-items:center;transition:transform .3s}
+    .logo:hover{transform:scale(1.05)} .logo i{margin-right:8px;color:var(--primary-light)}
+    .nav-links{display:flex;list-style:none}
+    .nav-links li{margin-left:30px;position:relative}
+    .nav-links a{color:var(--text-secondary);text-decoration:none;font-weight:500;transition:color .3s;font-size:1rem;padding:5px 0}
+    .nav-links a:hover{color:var(--primary-color)}
+    .nav-links a:after{content:"";position:absolute;bottom:-2px;left:0;width:0;height:2px;background:var(--primary-color);transition:width .3s}
+    .nav-links a:hover:after{width:100%}
+    .mobile-menu-btn{display:none;background:none;border:0;color:white;font-size:1.5rem;cursor:pointer}
+    .parallax-bg{position:fixed;inset:0;width:100%;height:100%;z-index:-2;background:radial-gradient(circle at 20% 30%,rgba(220,38,38,.07) 0%,transparent 25%),radial-gradient(circle at 80% 70%,rgba(220,38,38,.05) 0%,transparent 25%),radial-gradient(circle at 40% 85%,rgba(220,38,38,.04) 0%,transparent 25%);animation:parallaxMove 20s infinite alternate ease-in-out}
+    @keyframes parallaxMove{to{transform:translate(-30px,-30px) scale(1.02)}}
+    #particles-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+    .hero{padding:180px 0 120px;text-align:center;position:relative;opacity:0;transform:translateY(30px);animation:fadeUp 1s forwards .3s}
+    @keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+    .hero:before{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:300px;height:300px;background:radial-gradient(circle,rgba(220,38,38,.15) 0%,transparent 70%);z-index:-1;animation:pulse 4s infinite alternate}
+    @keyframes pulse{to{opacity:.5;transform:translate(-50%,-50%) scale(1.1)}}
+    .hero h1{font-size:3.5rem;font-weight:700;margin-bottom:40px;line-height:1.3}
+    .hero h1 span{color:var(--primary-color);position:relative;display:inline-block;padding-bottom:12px}
+    .hero h1 span:after{content:"";position:absolute;bottom:8px;left:0;width:100%;height:3px;background:linear-gradient(90deg,transparent,var(--primary-color),transparent)}
+    .hero p{font-size:1.3rem;color:var(--text-secondary);max-width:700px;margin:0 auto 40px;line-height:1.6;padding-top:20px}
+    .highlight{color:var(--primary-light);font-weight:600;text-shadow:0 0 10px rgba(220,38,38,.3)}
+    .section{padding:100px 0;opacity:0;transform:translateY(50px);transition:opacity .8s,transform .8s}
+    .section.visible{opacity:1;transform:translateY(0)}
+    .section-title,.contact-section h2{font-size:2.5rem;font-weight:700;margin-bottom:20px;text-align:center;position:relative}
+    .section-title:after,.contact-section h2:after{content:"";position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);width:100px;height:3px;background:linear-gradient(90deg,var(--primary-color),var(--primary-light));border-radius:3px}
+    .section-subtitle,.contact-subtitle{color:var(--text-secondary);text-align:center;max-width:700px;margin:0 auto 60px;font-size:1.1rem}
+    .skills-container,.projects-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:30px;margin-top:50px}
+    .skill-category,.project-card{background:var(--dark-card);border-radius:12px;padding:30px;border:1px solid var(--dark-border);position:relative;overflow:hidden;opacity:0;transform:translateY(20px)}
+    .skill-category.animate,.project-card.animate{animation:slideUp .6s forwards}
+    @keyframes slideUp{to{opacity:1;transform:translateY(0)}}
+    .skill-category:before,.project-card:before,.telegram-section:before,.contact-info:before{content:"";position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,var(--primary-color),var(--primary-light))}
+    .skill-category:hover,.project-card:hover{box-shadow:0 10px 25px rgba(220,38,38,.15)}
+    .skill-category h3{font-size:1.5rem;margin-bottom:25px;display:flex;align-items:center}
+    .skill-category h3 i{margin-right:12px;color:var(--primary-color)}
+    .skills-list{display:flex;flex-wrap:wrap;gap:15px}
+    .skill-item{background:rgba(220,38,38,.1);color:var(--primary-light);padding:10px 20px;border-radius:50px;font-weight:500;border:1px solid rgba(220,38,38,.3);display:flex;align-items:center;transition:all .3s;transform:scale(.95)}
+    .skill-item.animate{animation:popIn .4s forwards}
+    @keyframes popIn{to{transform:scale(1)}}
+    .skill-item:hover{background:rgba(220,38,38,.2);transform:scale(1.05);box-shadow:0 5px 15px rgba(220,38,38,.2)}
+    .skill-item i{margin-right:8px}
+    .skill-item.frontend{background:rgba(185,28,28,.1);color:#fca5a5;border-color:rgba(185,28,28,.3)}
+    .skill-item.telegram{background:rgba(239,68,68,.1);color:#f87171;border-color:rgba(239,68,68,.3)}
+    .project-card{transition:all .3s cubic-bezier(.4,0,.2,1)}
+    .project-card:hover{transform:translateY(-8px);box-shadow:0 15px 30px rgba(220,38,38,.2)}
+    .project-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px}
+    .project-title{font-size:1.4rem;font-weight:600;line-height:1.4}
+    .project-links{display:flex;gap:10px;margin-left:15px}
+    .project-link{color:var(--text-secondary);font-size:1.2rem;transition:all .3s;flex-shrink:0}
+    .project-link:hover{color:var(--primary-color);transform:scale(1.1)}
+    .project-description{color:var(--text-secondary);line-height:1.6;margin-bottom:25px;font-size:.95rem}
+    .project-tech{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+    .tech-tag{background:rgba(220,38,38,.1);color:var(--primary-light);padding:6px 12px;border-radius:20px;font-size:.85rem;font-weight:500;border:1px solid rgba(220,38,38,.2)}
+    .telegram-section{background:var(--dark-card);border-radius:16px;padding:60px;margin-top:40px;border:1px solid var(--dark-border);position:relative;overflow:hidden;opacity:0;transform:translateX(-20px);transition:opacity .8s,transform .8s}
+    .telegram-section.visible{opacity:1;transform:translateX(0)}
+    .telegram-content{display:flex;align-items:center;flex-wrap:wrap;gap:40px}
+    .telegram-text,.telegram-stack{flex:1;min-width:300px;opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
+    .telegram-stack{transition-delay:.3s}
+    .telegram-text.animate,.telegram-stack.animate{opacity:1;transform:translateY(0)}
+    .telegram-text h3{font-size:1.8rem;margin-bottom:20px;color:var(--primary-light)}
+    .telegram-stack h4{font-size:1.4rem;margin-bottom:20px}
+    .stack-category{margin-bottom:30px}
+    .stack-category h5{font-size:1.1rem;margin-bottom:12px;color:var(--text-secondary);letter-spacing:1px}
+    .terminal-section{padding:80px 0}
+    .terminal{background:var(--dark-card);border-radius:12px;overflow:hidden;border:1px solid var(--dark-border);max-width:800px;margin:0 auto;transform:translateY(20px);opacity:0;transition:all .8s}
+    .terminal.visible{transform:translateY(0);opacity:1}
+    .terminal-header{background:#222;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--dark-border)}
+    .terminal-buttons{display:flex;gap:8px}
+    .terminal-btn{width:12px;height:12px;border-radius:50%;display:inline-block}
+    .terminal-btn.red{background:#ff5f56}.terminal-btn.yellow{background:#ffbd2e}.terminal-btn.green{background:#27ca3f}
+    .terminal-title{color:var(--text-secondary);font-size:.9rem;font-family:monospace}
+    .terminal-body{padding:25px;font-family:"Courier New",monospace;height:200px;overflow:hidden}
+    .terminal-line{display:flex;align-items:center;margin-bottom:10px}
+    .prompt{color:var(--primary-color);margin-right:10px;font-weight:bold}
+    .command{color:white}
+    .terminal-output{color:var(--success-color);margin-bottom:15px;opacity:0;transform:translateX(-10px);transition:all .5s;word-break:break-word}
+    .terminal-output.show{opacity:1;transform:translateX(0)}
+    .typing{position:relative}.typing:after{content:"|";position:absolute;right:-5px;animation:blink 1s infinite;color:var(--primary-color)}
+    @keyframes blink{50%{opacity:0}}
+    .contact-section{padding:100px 0 150px;text-align:center;opacity:0;transform:translateY(50px);transition:opacity .8s,transform .8s}
+    .contact-section.visible{opacity:1;transform:translateY(0)}
+    .contact-container{display:flex;justify-content:center;align-items:center;margin-top:50px}
+    .contact-info{background:var(--dark-card);border-radius:16px;padding:60px;border:1px solid var(--dark-border);max-width:600px;width:100%;position:relative;overflow:hidden;opacity:0;transform:scale(.95);transition:opacity .6s,transform .6s}
+    .contact-info.animate{opacity:1;transform:scale(1)}
+    .contact-info h3{font-size:1.8rem;margin-bottom:40px;color:var(--primary-color)}
+    .contact-items{display:flex;flex-direction:column;gap:30px}
+    .contact-item{display:flex;align-items:center;justify-content:center;opacity:0;transform:translateX(-20px)}
+    .contact-item.animate{animation:slideInRight .5s forwards}
+    @keyframes slideInRight{to{opacity:1;transform:translateX(0)}}
+    .contact-item i{width:60px;height:60px;background:rgba(220,38,38,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-right:20px;color:var(--primary-color);font-size:1.5rem;flex-shrink:0}
+    .contact-item:first-child i{animation:telegramPulse 2s infinite}
+    @keyframes telegramPulse{0%{box-shadow:0 0 0 0 rgba(0,136,204,.4)}70%{box-shadow:0 0 0 10px rgba(0,136,204,0)}100%{box-shadow:0 0 0 0 rgba(0,136,204,0)}}
+    .contact-item-content{text-align:left;flex:1;min-width:0}
+    .contact-item-content p{color:var(--text-secondary);margin-bottom:5px;font-size:.9rem}
+    .contact-item-content a{color:white;text-decoration:none;font-size:1.2rem;font-weight:600;word-break:break-all;overflow-wrap:break-word;display:inline-block;max-width:100%;transition:color .3s}
+    .contact-item-content a:hover{color:var(--primary-color)}
+    footer{background:rgba(0,0,0,.95);border-top:1px solid var(--dark-border);padding:30px 0;text-align:center;position:relative}
+    footer:before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--primary-color),var(--primary-light))}
+    .copyright{color:var(--text-secondary);font-size:.9rem}
+    @media(max-width:992px){.hero h1{font-size:2.8rem}.section-title,.contact-section h2{font-size:2.2rem}.terminal-body{height:180px}}
+    @media(max-width:768px){
+      .mobile-menu-btn{display:block}
+      .nav-links{position:fixed;top:80px;left:0;width:100%;background:rgba(0,0,0,.98);flex-direction:column;padding:20px;transform:translateY(-100%);opacity:0;visibility:hidden;transition:all .3s;border-bottom:1px solid var(--dark-border)}
+      .nav-links.active{transform:translateY(0);opacity:1;visibility:visible}
+      .nav-links li{margin:15px 0}
+      .hero{padding:150px 0 80px}.hero h1{font-size:2.4rem;margin-bottom:30px}.hero p{font-size:1.1rem;padding-top:15px}
+      .section{padding:80px 0}.projects-container{grid-template-columns:1fr}.project-card{padding:25px}
+      .telegram-section{padding:40px}.contact-info{padding:40px}.terminal-body{height:160px}
+    }
+    @media(max-width:576px){
+      .hero h1{font-size:2rem;margin-bottom:25px}.hero h1 span:after{bottom:6px}
+      .section-title,.contact-section h2{font-size:1.8rem}.skills-container{grid-template-columns:1fr}
+      .project-card{padding:20px}.project-title{font-size:1.2rem}.project-description{font-size:.9rem}
+      .telegram-section{padding:30px 20px}.contact-info{padding:30px 20px}
+      .contact-item{flex-direction:column;text-align:center}.contact-item i{margin:0 0 15px}
+      .contact-item-content{text-align:center;width:100%}.contact-item-content a{font-size:1rem;word-break:break-word}
+      .terminal-body{height:140px;padding:20px}
+    }
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  </style>
 </head>
 <body>
-    <div class="parallax-bg"></div>
-    <canvas id="particles-canvas"></canvas>
-    
-    <header id="header">
-        <div class="container nav-container">
-            <a href="#" class="logo">
-                <i class="fas fa-code"></i> LeadRider
-            </a>
+  <div class="parallax-bg"></div>
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
 
-            <button class="mobile-menu-btn" id="mobileMenuBtn">
-                <i class="fas fa-bars"></i>
-            </button>
+  <header id="header">
+    <div class="container nav-container">
+      <a href="#home" class="logo"><i class="fas fa-code"></i> LeadRider</a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation" aria-expanded="false">
+        <i class="fas fa-bars"></i>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#telegram">Telegram</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
 
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#telegram">Telegram</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </div>
-    </header>
-
+  <main>
     <section class="hero" id="home">
-        <div class="container">
-            <h1>👋 Hi, I'm <span>LeadRider</span>!</h1>
-            <p>A <span class="highlight">Python backend developer</span> and <span class="highlight">JavaScript frontend enthusiast</span>. I build server logic and bring interfaces to life.</p>
-        </div>
+      <div class="container">
+        <h1>👋 Hi, I'm <span>LeadRider</span>!</h1>
+        <p>A <span class="highlight">Python backend developer</span> and <span class="highlight">JavaScript frontend enthusiast</span>. I build server logic and bring interfaces to life.</p>
+      </div>
     </section>
 
     <section class="section" id="skills">
-        <div class="container">
-            <h2 class="section-title">🛠 My Tech Stack</h2>
-            <p class="section-subtitle">Technologies and tools I use to build robust applications</p>
-
-            <div class="skills-container">
-                <div class="skill-category">
-                    <h3><i class="fas fa-server"></i> Backend & Data</h3>
-                    <div class="skills-list">
-                        <div class="skill-item backend">
-                            <i class="fab fa-python"></i> Python
-                        </div>
-                        <div class="skill-item backend">
-                            <i class="fas fa-memory"></i> Redis
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3><i class="fas fa-desktop"></i> Frontend & UI</h3>
-                    <div class="skills-list">
-                        <div class="skill-item frontend">
-                            <i class="fab fa-js"></i> JavaScript
-                        </div>
-                        <div class="skill-item frontend">
-                            <i class="fab fa-react"></i> React
-                        </div>
-                        <div class="skill-item frontend">
-                            <i class="fab fa-css3-alt"></i> CSS
-                        </div>
-                        <div class="skill-item frontend">
-                            <i class="fab fa-html5"></i> HTML
-                        </div>
-                    </div>
-                </div>
+      <div class="container">
+        <h2 class="section-title">🛠 My Tech Stack</h2>
+        <p class="section-subtitle">Technologies and tools I use to build robust applications</p>
+        <div class="skills-container">
+          <div class="skill-category">
+            <h3><i class="fas fa-server"></i> Backend &amp; Data</h3>
+            <div class="skills-list">
+              <div class="skill-item"><i class="fab fa-python"></i> Python</div>
+              <div class="skill-item"><i class="fas fa-memory"></i> Redis</div>
             </div>
+          </div>
+          <div class="skill-category">
+            <h3><i class="fas fa-desktop"></i> Frontend &amp; UI</h3>
+            <div class="skills-list">
+              <div class="skill-item frontend"><i class="fab fa-js"></i> JavaScript</div>
+              <div class="skill-item frontend"><i class="fab fa-react"></i> React</div>
+              <div class="skill-item frontend"><i class="fab fa-css3-alt"></i> CSS</div>
+              <div class="skill-item frontend"><i class="fab fa-html5"></i> HTML</div>
+            </div>
+          </div>
         </div>
+      </div>
     </section>
 
     <section class="section" id="projects">
-        <div class="container">
-            <h2 class="section-title">🚀 My Projects</h2>
-            <p class="section-subtitle">A selection of my recent work and contributions</p>
-
-            <div class="projects-container">
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3 class="project-title">TorServer</h3>
-                        <div class="project-links">
-                            <a href="https://github.com/LeadRider/TorServer" target="_blank" class="project-link">
-                                <i class="fab fa-github"></i>
-                            </a>
-                        </div>
-                    </div>
-                    <p class="project-description">A high-performance Tor proxy server implementation with advanced routing capabilities and monitoring features. Built for reliability and scalability in distributed network environments.</p>
-                    <div class="project-tech">
-                        <span class="tech-tag">Python</span>
-                        <span class="tech-tag">Network Programming</span>
-                        <span class="tech-tag">Proxy Server</span>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3 class="project-title">C2 Raijin</h3>
-                    </div>
-                    <p class="project-description">Command and Control framework designed for security testing and red team operations. Features include multi-platform payloads, encrypted communications, and extensible plugin architecture.</p>
-                    <div class="project-tech">
-                        <span class="tech-tag">Python</span>
-                        <span class="tech-tag">Security</span>
-                        <span class="tech-tag">C2 Framework</span>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3 class="project-title">Telegram Bot - Boss TEAM</h3>
-                        <div class="project-links">
-                            <a href="https://t.me/bossclan_bot" target="_blank" class="project-link">
-                                <i class="fab fa-telegram"></i>
-                            </a>
-                        </div>
-                    </div>
-                    <p class="project-description">A comprehensive Telegram bot for team management and collaboration. Features include task assignment, progress tracking, automated notifications, and integration with external tools.</p>
-                    <div class="project-tech">
-                        <span class="tech-tag">Python</span>
-                        <span class="tech-tag">Aiogram</span>
-                        <span class="tech-tag">Telegram Bot API</span>
-                        <span class="tech-tag">Redis</span>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3 class="project-title">Frontend for Yamontaka</h3>
-                        <div class="project-links">
-                            <a href="https://yamontaka.de" target="_blank" class="project-link">
-                                <i class="fas fa-external-link-alt"></i>
-                            </a>
-                        </div>
-                    </div>
-                    <p class="project-description">Modern, responsive frontend development for yamontaka.de. Created with clean design principles, optimized performance, and cross-browser compatibility using vanilla JavaScript.</p>
-                    <div class="project-tech">
-                        <span class="tech-tag">JavaScript</span>
-                        <span class="tech-tag">CSS</span>
-                        <span class="tech-tag">HTML</span>
-                    </div>
-                </div>
+      <div class="container">
+        <h2 class="section-title">🚀 My Projects</h2>
+        <p class="section-subtitle">A selection of my recent work and contributions</p>
+        <div class="projects-container">
+          <article class="project-card">
+            <div class="project-header">
+              <h3 class="project-title">gdebenz-client-api-docs</h3>
+              <div class="project-links"><a href="https://github.com/LeadRider/gdebenz-client-api-docs" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="gdebenz-client-api-docs on GitHub"><i class="fab fa-github"></i></a></div>
             </div>
+            <p class="project-description">API documentation and client integration resources for gdebenz.ru.</p>
+            <div class="project-tech"><span class="tech-tag">API</span><span class="tech-tag">Documentation</span><span class="tech-tag">GitHub</span></div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-header">
+              <h3 class="project-title">GeoSnap</h3>
+              <div class="project-links"><a href="https://github.com/LeadRider/GeoSnap" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="GeoSnap on GitHub"><i class="fab fa-github"></i></a></div>
+            </div>
+            <p class="project-description">An open-source project focused on geolocation-related tools and functionality.</p>
+            <div class="project-tech"><span class="tech-tag">Open Source</span><span class="tech-tag">Python</span><span class="tech-tag">GitHub</span></div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-header">
+              <h3 class="project-title">VK Turn Proxy</h3>
+              <div class="project-links"><a href="https://github.com/LeadRider/vk-turn-proxy" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="VK Turn Proxy on GitHub"><i class="fab fa-github"></i></a></div>
+            </div>
+            <p class="project-description">An open-source proxy project built around VK TURN technology.</p>
+            <div class="project-tech"><span class="tech-tag">Proxy</span><span class="tech-tag">Networking</span><span class="tech-tag">Open Source</span></div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-header"><h3 class="project-title">C2 Raijin</h3></div>
+            <p class="project-description">Command and Control framework designed for security testing and red team operations. Features include multi-platform payloads, encrypted communications, and an extensible plugin architecture.</p>
+            <div class="project-tech"><span class="tech-tag">Python</span><span class="tech-tag">Security</span><span class="tech-tag">C2 Framework</span></div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-header">
+              <h3 class="project-title">Telegram Bot - Boss TEAM</h3>
+              <div class="project-links"><a href="https://t.me/bossclan_bot" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Boss TEAM Telegram bot"><i class="fab fa-telegram"></i></a></div>
+            </div>
+            <p class="project-description">A Telegram bot for team management and collaboration, featuring task assignment, progress tracking, automated notifications, and external tool integrations.</p>
+            <div class="project-tech"><span class="tech-tag">Python</span><span class="tech-tag">Aiogram</span><span class="tech-tag">Telegram Bot API</span><span class="tech-tag">Redis</span></div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-header">
+              <h3 class="project-title">Frontend for Yamontaka</h3>
+              <div class="project-links"><a href="https://yamontaka.de" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Yamontaka website"><i class="fas fa-external-link-alt"></i></a></div>
+            </div>
+            <p class="project-description">Modern, responsive frontend development for yamontaka.de, built with clean design principles, optimized performance, and cross-browser compatibility using vanilla JavaScript.</p>
+            <div class="project-tech"><span class="tech-tag">JavaScript</span><span class="tech-tag">CSS</span><span class="tech-tag">HTML</span></div>
+          </article>
         </div>
+      </div>
     </section>
 
     <section class="section" id="telegram">
-        <div class="container">
-            <h2 class="section-title">🤖 Telegram Bot Development</h2>
-            <p class="section-subtitle">I use modern asynchronous and synchronous frameworks to create effective Telegram bots, from simple utilities to complex systems with integration of external APIs and databases.</p>
-
-            <div class="telegram-section">
-                <div class="telegram-content">
-                    <div class="telegram-text">
-                        <h3>Modern Bot Development</h3>
-                        <p>I create effective Telegram bots using modern asynchronous and synchronous frameworks, from simple utilities to complex systems with integration of external APIs and databases.</p>
-                        <p>My bot development stack includes Aiogram and Python-Telegram-Bot for building interactive and scalable Telegram ecosystems.</p>
-                    </div>
-
-                    <div class="telegram-stack">
-                        <h4>My Bot Development Stack:</h4>
-
-                        <div class="stack-category">
-                            <h5>TELEGRAM FRAMEWORKS</h5>
-                            <div class="skills-list">
-                                <div class="skill-item telegram">
-                                    <i class="fab fa-telegram"></i> Aiogram
-                                </div>
-                                <div class="skill-item telegram">
-                                    <i class="fab fa-telegram"></i> Python-Telegram-Bot
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="stack-category">
-                            <h5>DATABASES & CACHING</h5>
-                            <div class="skills-list">
-                                <div class="skill-item backend">
-                                    <i class="fas fa-memory"></i> Redis
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+      <div class="container">
+        <h2 class="section-title">🤖 Telegram Bot Development</h2>
+        <p class="section-subtitle">I use modern asynchronous and synchronous frameworks to create effective Telegram bots, from simple utilities to complex systems with external APIs and databases.</p>
+        <div class="telegram-section">
+          <div class="telegram-content">
+            <div class="telegram-text">
+              <h3>Modern Bot Development</h3>
+              <p>I create effective Telegram bots using modern asynchronous and synchronous frameworks, from simple utilities to complex systems with integration of external APIs and databases.</p>
+              <p>My bot development stack includes Aiogram and Python-Telegram-Bot for building interactive and scalable Telegram ecosystems.</p>
             </div>
+            <div class="telegram-stack">
+              <h4>My Bot Development Stack:</h4>
+              <div class="stack-category">
+                <h5>TELEGRAM FRAMEWORKS</h5>
+                <div class="skills-list">
+                  <div class="skill-item telegram"><i class="fab fa-telegram"></i> Aiogram</div>
+                  <div class="skill-item telegram"><i class="fab fa-telegram"></i> Python-Telegram-Bot</div>
+                </div>
+              </div>
+              <div class="stack-category">
+                <h5>DATABASES &amp; CACHING</h5>
+                <div class="skills-list"><div class="skill-item"><i class="fas fa-memory"></i> Redis</div></div>
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
     </section>
 
     <section class="terminal-section">
-        <div class="container">
-            <div class="terminal">
-                <div class="terminal-header">
-                    <div class="terminal-buttons">
-                        <span class="terminal-btn red"></span>
-                        <span class="terminal-btn yellow"></span>
-                        <span class="terminal-btn green"></span>
-                    </div>
-                    <span class="terminal-title">leadrider@portfolio:~</span>
-                </div>
-                <div class="terminal-body">
-                    <div class="terminal-line">
-                        <span class="prompt">$</span>
-                        <span class="command typing" id="typing-command"></span>
-                    </div>
-                    <div class="terminal-output" id="typing-output"></div>
-                </div>
-            </div>
+      <div class="container">
+        <div class="terminal">
+          <div class="terminal-header">
+            <div class="terminal-buttons"><span class="terminal-btn red"></span><span class="terminal-btn yellow"></span><span class="terminal-btn green"></span></div>
+            <span class="terminal-title">leadrider@portfolio:~</span>
+          </div>
+          <div class="terminal-body">
+            <div class="terminal-line"><span class="prompt">$</span><span class="command typing" id="typing-command"></span></div>
+            <div class="terminal-output" id="typing-output"></div>
+          </div>
         </div>
+      </div>
     </section>
 
     <section class="contact-section" id="contact">
-        <div class="container">
-            <h2>📬 Get in Touch</h2>
-            <p class="contact-subtitle">Have a project in mind? Feel free to reach out to me!</p>
-
-            <div class="contact-container">
-                <div class="contact-info">
-                    <h3>Contact Information</h3>
-
-                    <div class="contact-items">
-                        <div class="contact-item">
-                            <i class="fab fa-telegram"></i>
-                            <div class="contact-item-content">
-                                <p>Telegram</p>
-                                <a href="https://t.me/LeadRider_support" target="_blank">@LeadRider_support</a>
-                            </div>
-                        </div>
-
-                        <div class="contact-item">
-                            <i class="fab fa-github"></i>
-                            <div class="contact-item-content">
-                                <p>GitHub</p>
-                                <a href="https://github.com/LeadRider" target="_blank">github.com/LeadRider</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+      <div class="container">
+        <h2>📬 Get in Touch</h2>
+        <p class="contact-subtitle">Have a project in mind? Feel free to reach out to me!</p>
+        <div class="contact-container">
+          <div class="contact-info">
+            <h3>Contact Information</h3>
+            <div class="contact-items">
+              <div class="contact-item">
+                <i class="fab fa-telegram"></i>
+                <div class="contact-item-content"><p>Telegram</p><a href="https://t.me/http2_js" target="_blank" rel="noopener noreferrer">@http2_js</a></div>
+              </div>
+              <div class="contact-item">
+                <i class="fab fa-github"></i>
+                <div class="contact-item-content"><p>GitHub</p><a href="https://github.com/LeadRider" target="_blank" rel="noopener noreferrer">github.com/LeadRider</a></div>
+              </div>
             </div>
+          </div>
         </div>
+      </div>
     </section>
+  </main>
 
-    <footer>
-        <div class="container">
-            <div class="copyright">
-                <p>&copy; 2026 LeadRider. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
+  <footer><div class="container"><div class="copyright"><p>&copy; 2026 LeadRider. All rights reserved.</p></div></div></footer>
 
-    <script>
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const navLinks = document.getElementById('navLinks');
+  <script>
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+    mobileMenuBtn.addEventListener('click', () => {
+      const active = navLinks.classList.toggle('active');
+      mobileMenuBtn.setAttribute('aria-expanded', String(active));
+      const icon = mobileMenuBtn.querySelector('i');
+      icon.classList.toggle('fa-bars', !active);
+      icon.classList.toggle('fa-times', active);
+    });
 
-        mobileMenuBtn.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-            const icon = mobileMenuBtn.querySelector('i');
-            if (navLinks.classList.contains('active')) {
-                icon.classList.remove('fa-bars');
-                icon.classList.add('fa-times');
-            } else {
-                icon.classList.remove('fa-times');
-                icon.classList.add('fa-bars');
-            }
-        });
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        mobileMenuBtn.querySelector('i').classList.replace('fa-times', 'fa-bars');
+      });
+    });
 
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
-                mobileMenuBtn.querySelector('i').classList.remove('fa-times');
-                mobileMenuBtn.querySelector('i').classList.add('fa-bars');
-            });
-        });
-
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-
-                const targetId = this.getAttribute('href');
-                if (targetId === '#') return;
-
-                const targetElement = document.querySelector(targetId);
-                if (targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 80,
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
-
-        let lastScrollTop = 0;
-        const header = document.getElementById('header');
-
-        window.addEventListener('scroll', () => {
-            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-
-            if (scrollTop > lastScrollTop && scrollTop > 100) {
-                header.classList.add('hidden');
-            } else {
-                header.classList.remove('hidden');
-            }
-
-            if (scrollTop > 50) {
-                header.classList.add('scrolled');
-            } else {
-                header.classList.remove('scrolled');
-            }
-
-            lastScrollTop = scrollTop;
-
-            const sections = document.querySelectorAll('.section, .contact-section, .terminal-section');
-            const skillCategories = document.querySelectorAll('.skill-category');
-            const skillItems = document.querySelectorAll('.skill-item');
-            const projectCards = document.querySelectorAll('.project-card');
-            const telegramSection = document.querySelector('.telegram-section');
-            const telegramText = document.querySelector('.telegram-text');
-            const telegramStack = document.querySelector('.telegram-stack');
-            const contactInfo = document.querySelector('.contact-info');
-            const contactItems = document.querySelectorAll('.contact-item');
-            const terminal = document.querySelector('.terminal');
-
-            sections.forEach(section => {
-                const sectionTop = section.getBoundingClientRect().top;
-                const windowHeight = window.innerHeight;
-
-                if (sectionTop < windowHeight * 0.85) {
-                    section.classList.add('visible');
-
-                    if (section.id === 'skills') {
-                        skillCategories.forEach((category, index) => {
-                            setTimeout(() => {
-                                category.classList.add('animate');
-                            }, index * 200);
-                        });
-
-                        setTimeout(() => {
-                            skillItems.forEach((item, index) => {
-                                setTimeout(() => {
-                                    item.classList.add('animate');
-                                }, index * 100);
-                            });
-                        }, 400);
-                    }
-
-                    if (section.id === 'projects') {
-                        projectCards.forEach((card, index) => {
-                            setTimeout(() => {
-                                card.classList.add('animate');
-                            }, index * 150);
-                        });
-                    }
-
-                    if (section.id === 'telegram' && telegramSection) {
-                        telegramSection.classList.add('visible');
-                        setTimeout(() => {
-                            telegramText.classList.add('animate');
-                            telegramStack.classList.add('animate');
-                        }, 300);
-                    }
-
-                    if (section.id === 'contact' && contactInfo) {
-                        contactInfo.classList.add('animate');
-
-                        contactItems.forEach((item, index) => {
-                            setTimeout(() => {
-                                item.classList.add('animate');
-                            }, index * 200 + 300);
-                        });
-                    }
-                    
-                    if (section.classList.contains('terminal-section') && terminal) {
-                        terminal.classList.add('visible');
-                        
-                        if (!terminal.classList.contains('animated')) {
-                            terminal.classList.add('animated');
-                            setTimeout(typeTerminal, 1000);
-                        }
-                    }
-                }
-            });
-        });
-
-        const commands = [
-            { cmd: "skills", output: "Python | JavaScript | React | Redis | Aiogram | Python-Telegram-Bot" },
-            { cmd: "projects", output: "TorServer | C2 Raijin | Boss TEAM Bot | Yamontaka Frontend" },
-            { cmd: "contact", output: "Telegram: @LeadRider_support | GitHub: github.com/LeadRider" },
-            { cmd: "status", output: "Available for new projects!" }
-        ];
-
-        let cmdIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
-        let isWaiting = false;
-
-        function typeTerminal() {
-            const commandElement = document.getElementById('typing-command');
-            const outputElement = document.getElementById('typing-output');
-            
-            if (!commandElement) return;
-            
-            const currentCmd = commands[cmdIndex];
-            
-            if (isDeleting) {
-                commandElement.textContent = currentCmd.cmd.substring(0, charIndex - 1);
-                charIndex--;
-                
-                if (charIndex === 0) {
-                    isDeleting = false;
-                    cmdIndex = (cmdIndex + 1) % commands.length;
-                    setTimeout(typeTerminal, 500);
-                    return;
-                }
-            } else {
-                commandElement.textContent = currentCmd.cmd.substring(0, charIndex + 1);
-                charIndex++;
-                
-                if (charIndex === currentCmd.cmd.length) {
-                    isDeleting = true;
-                    outputElement.textContent = currentCmd.output;
-                    outputElement.classList.add('show');
-                    setTimeout(() => {
-                        outputElement.classList.remove('show');
-                    }, 2000);
-                    setTimeout(typeTerminal, 1000);
-                    return;
-                }
-            }
-            
-            setTimeout(typeTerminal, isDeleting ? 50 : 100);
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        const target = document.querySelector(targetId);
+        if (target) {
+          e.preventDefault();
+          window.scrollTo({top: target.offsetTop - 80, behavior: 'smooth'});
         }
+      });
+    });
 
-        document.querySelectorAll('.skill-category, .project-card, .telegram-section, .contact-info, .terminal').forEach(card => {
-            card.addEventListener('mousemove', function(e) {
-                const rect = this.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                
-                const centerX = rect.width / 2;
-                const centerY = rect.height / 2;
-                
-                const angleY = (x - centerX) * 0.01;
-                const angleX = (centerY - y) * 0.01;
-                
-                this.style.transform = `perspective(1000px) rotateX(${angleX}deg) rotateY(${angleY}deg) translateY(-5px)`;
-            });
-            
-            card.addEventListener('mouseleave', function() {
-                this.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
-            });
-        });
+    let lastScrollTop = 0;
+    const header = document.getElementById('header');
+    let terminalStarted = false;
 
-        function initParticles() {
-            const canvas = document.getElementById('particles-canvas');
-            if (!canvas) return;
-            
-            const ctx = canvas.getContext('2d');
-            let particles = [];
-            
-            function resizeCanvas() {
-                canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
-            }
-            
-            class Particle {
-                constructor() {
-                    this.x = Math.random() * canvas.width;
-                    this.y = Math.random() * canvas.height;
-                    this.size = Math.random() * 2 + 0.5;
-                    this.speedX = Math.random() * 1 - 0.5;
-                    this.speedY = Math.random() * 1 - 0.5;
-                    this.color = `rgba(220, 38, 38, ${Math.random() * 0.3 + 0.1})`;
-                }
-                
-                update() {
-                    this.x += this.speedX;
-                    this.y += this.speedY;
-                    
-                    if (this.x > canvas.width) this.x = 0;
-                    else if (this.x < 0) this.x = canvas.width;
-                    
-                    if (this.y > canvas.height) this.y = 0;
-                    else if (this.y < 0) this.y = canvas.height;
-                }
-                
-                draw() {
-                    ctx.fillStyle = this.color;
-                    ctx.beginPath();
-                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-            }
-            
-            function init() {
-                particles = [];
-                for (let i = 0; i < 80; i++) {
-                    particles.push(new Particle());
-                }
-            }
-            
-            function connectParticles() {
-                for (let a = 0; a < particles.length; a++) {
-                    for (let b = a; b < particles.length; b++) {
-                        const dx = particles[a].x - particles[b].x;
-                        const dy = particles[a].y - particles[b].y;
-                        const distance = Math.sqrt(dx * dx + dy * dy);
-                        
-                        if (distance < 100) {
-                            ctx.strokeStyle = `rgba(220, 38, 38, ${0.1 * (1 - distance/100)})`;
-                            ctx.lineWidth = 0.5;
-                            ctx.beginPath();
-                            ctx.moveTo(particles[a].x, particles[a].y);
-                            ctx.lineTo(particles[b].x, particles[b].y);
-                            ctx.stroke();
-                        }
-                    }
-                }
-            }
-            
-            function animate() {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                
-                particles.forEach(particle => {
-                    particle.update();
-                    particle.draw();
-                });
-                
-                connectParticles();
-                requestAnimationFrame(animate);
-            }
-            
-            resizeCanvas();
-            init();
-            animate();
-            
-            window.addEventListener('resize', () => {
-                resizeCanvas();
-                init();
-            });
-        }
+    function revealOnScroll() {
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+      if (scrollTop > lastScrollTop && scrollTop > 100) header.classList.add('hidden');
+      else header.classList.remove('hidden');
+      header.classList.toggle('scrolled', scrollTop > 50);
+      lastScrollTop = Math.max(0, scrollTop);
 
-        if (document.getElementById('particles-canvas')) {
-            initParticles();
-        }
+      const sections = document.querySelectorAll('.section, .contact-section, .terminal-section');
+      sections.forEach(section => {
+        if (section.getBoundingClientRect().top < window.innerHeight * .85) {
+          section.classList.add('visible');
 
-        window.addEventListener('load', () => {
-            document.body.style.opacity = '0';
-            document.body.style.transition = 'opacity 0.5s ease';
-            
+          if (section.id === 'skills') {
+            document.querySelectorAll('.skill-category').forEach((el, i) => setTimeout(() => el.classList.add('animate'), i * 200));
+            document.querySelectorAll('.skill-item').forEach((el, i) => setTimeout(() => el.classList.add('animate'), 400 + i * 100));
+          }
+          if (section.id === 'projects') {
+            document.querySelectorAll('.project-card').forEach((el, i) => setTimeout(() => el.classList.add('animate'), i * 150));
+          }
+          if (section.id === 'telegram') {
+            document.querySelector('.telegram-section').classList.add('visible');
             setTimeout(() => {
-                document.body.style.opacity = '1';
-            }, 100);
-        });
+              document.querySelector('.telegram-text').classList.add('animate');
+              document.querySelector('.telegram-stack').classList.add('animate');
+            }, 300);
+          }
+          if (section.id === 'contact') {
+            document.querySelector('.contact-info').classList.add('animate');
+            document.querySelectorAll('.contact-item').forEach((el, i) => setTimeout(() => el.classList.add('animate'), i * 200 + 300));
+          }
+          if (section.classList.contains('terminal-section')) {
+            const terminal = document.querySelector('.terminal');
+            terminal.classList.add('visible');
+            if (!terminalStarted) {
+              terminalStarted = true;
+              setTimeout(typeTerminal, 700);
+            }
+          }
+        }
+      });
+    }
+    window.addEventListener('scroll', revealOnScroll, {passive:true});
 
-        document.querySelectorAll('.skill-item, .tech-tag').forEach(item => {
-            item.addEventListener('mouseenter', function() {
-                this.style.boxShadow = '0 5px 15px rgba(220, 38, 38, 0.3)';
-            });
+    const commands = [
+      {cmd:"skills", output:"Python | JavaScript | React | Redis | Aiogram | Python-Telegram-Bot"},
+      {cmd:"projects", output:"gdebenz-client-api-docs | GeoSnap | VK Turn Proxy | C2 Raijin | Boss TEAM | Yamontaka"},
+      {cmd:"contact", output:"Telegram: @http2_js | GitHub: github.com/LeadRider"},
+      {cmd:"status", output:"Available for new projects!"}
+    ];
+    let cmdIndex = 0, charIndex = 0, isDeleting = false;
+    function typeTerminal() {
+      const commandElement = document.getElementById('typing-command');
+      const outputElement = document.getElementById('typing-output');
+      if (!commandElement) return;
+      const current = commands[cmdIndex];
 
-            item.addEventListener('mouseleave', function() {
-                this.style.boxShadow = 'none';
-            });
-        });
+      if (isDeleting) {
+        commandElement.textContent = current.cmd.substring(0, charIndex - 1);
+        charIndex--;
+        if (charIndex === 0) {
+          isDeleting = false;
+          cmdIndex = (cmdIndex + 1) % commands.length;
+          setTimeout(typeTerminal, 500);
+          return;
+        }
+      } else {
+        commandElement.textContent = current.cmd.substring(0, charIndex + 1);
+        charIndex++;
+        if (charIndex === current.cmd.length) {
+          isDeleting = true;
+          outputElement.textContent = current.output;
+          outputElement.classList.add('show');
+          setTimeout(() => outputElement.classList.remove('show'), 2000);
+          setTimeout(typeTerminal, 1000);
+          return;
+        }
+      }
+      setTimeout(typeTerminal, isDeleting ? 50 : 100);
+    }
 
-        window.dispatchEvent(new Event('scroll'));
-    </script>
+    function initParticles() {
+      const canvas = document.getElementById('particles-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      let particles = [];
+      let animationFrame;
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = window.innerWidth * dpr;
+        canvas.height = window.innerHeight * dpr;
+        canvas.style.width = window.innerWidth + 'px';
+        canvas.style.height = window.innerHeight + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      class Particle {
+        constructor() {
+          this.x = Math.random() * window.innerWidth;
+          this.y = Math.random() * window.innerHeight;
+          this.size = Math.random() * 2 + .5;
+          this.speedX = Math.random() - .5;
+          this.speedY = Math.random() - .5;
+          this.color = `rgba(220,38,38,${Math.random() * .3 + .1})`;
+        }
+        update() {
+          this.x += this.speedX; this.y += this.speedY;
+          if (this.x > window.innerWidth) this.x = 0;
+          else if (this.x < 0) this.x = window.innerWidth;
+          if (this.y > window.innerHeight) this.y = 0;
+          else if (this.y < 0) this.y = window.innerHeight;
+        }
+        draw() {
+          ctx.fillStyle = this.color; ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      function init() {
+        particles = [];
+        const count = Math.min(80, Math.floor(window.innerWidth * window.innerHeight / 14000));
+        for (let i = 0; i < count; i++) particles.push(new Particle());
+      }
+      function connectParticles() {
+        for (let a = 0; a < particles.length; a++) {
+          for (let b = a + 1; b < particles.length; b++) {
+            const dx = particles[a].x - particles[b].x;
+            const dy = particles[a].y - particles[b].y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            if (distance < 100) {
+              ctx.strokeStyle = `rgba(220,38,38,${.1 * (1 - distance / 100)})`;
+              ctx.lineWidth = .5; ctx.beginPath();
+              ctx.moveTo(particles[a].x, particles[a].y);
+              ctx.lineTo(particles[b].x, particles[b].y);
+              ctx.stroke();
+            }
+          }
+        }
+      }
+      function animate() {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        particles.forEach(p => {p.update();p.draw();});
+        connectParticles();
+        animationFrame = requestAnimationFrame(animate);
+      }
+      resizeCanvas(); init(); animate();
+      window.addEventListener('resize', () => {resizeCanvas();init();});
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) cancelAnimationFrame(animationFrame);
+        else animate();
+      });
+    }
+
+    if (document.getElementById('particles-canvas')) initParticles();
+    window.addEventListener('load', () => {
+      document.body.style.opacity = '0';
+      document.body.style.transition = 'opacity .5s ease';
+      setTimeout(() => document.body.style.opacity = '1', 100);
+    });
+    document.querySelectorAll('.skill-item,.tech-tag').forEach(item => {
+      item.addEventListener('mouseenter', () => item.style.boxShadow = '0 5px 15px rgba(220,38,38,.3)');
+      item.addEventListener('mouseleave', () => item.style.boxShadow = 'none');
+    });
+    revealOnScroll();
+  </script>
 </body>
-    </html>
+</html>
