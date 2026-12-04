@@ -1,6 +1,6 @@
 {
   "owner": "LeadRider",
-  "generated_at": "2026-12-03T03:54:50.304306+00:00",
+  "generated_at": "2026-12-04T05:17:54.167508+00:00",
   "total": 4,
   "projects": [
     {
@@ -34,15 +34,15 @@
       "default_branch": "main"
     },
     {
-      "name": "vk-turn-proxy",
-      "description": "VK Turn Proxy: Android client",
-      "url": "https://github.com/LeadRider/vk-turn-proxy",
-      "language": "Kotlin",
+      "name": "freighturn-sync",
+      "description": "Syncs the free-turn-proxy core pointer in vk-turn-proxy",
+      "url": "https://github.com/LeadRider/freighturn-sync",
+      "language": null,
       "stars": 0,
       "forks": 0,
       "open_issues": 0,
       "topics": [],
-      "updated_at": "2026-12-02T04:59:26Z",
+      "updated_at": "2026-12-03T06:56:50Z",
       "default_branch": "main"
     },
     {
