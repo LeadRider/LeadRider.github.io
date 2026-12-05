@@ -1,7 +1,7 @@
 {
   "owner": "LeadRider",
-  "generated_at": "2026-12-04T05:17:54.167508+00:00",
-  "total": 4,
+  "generated_at": "2026-12-05T13:25:26.406965+00:00",
+  "total": 5,
   "projects": [
     {
       "name": "GeoSnap",
@@ -31,6 +31,18 @@
         "termux"
       ],
       "updated_at": "2026-11-05T02:57:51Z",
+      "default_branch": "main"
+    },
+    {
+      "name": "OpenRTC",
+      "description": "",
+      "url": "https://github.com/LeadRider/OpenRTC",
+      "language": "Go",
+      "stars": 0,
+      "forks": 0,
+      "open_issues": 0,
+      "topics": [],
+      "updated_at": "2026-12-05T11:01:36Z",
       "default_branch": "main"
     },
     {
