@@ -1,6 +1,6 @@
 {
   "owner": "LeadRider",
-  "generated_at": "2026-12-13T19:10:22.954462+00:00",
+  "generated_at": "2026-12-14T20:59:30.609326+00:00",
   "total": 5,
   "projects": [
     {
@@ -8,7 +8,7 @@
       "description": "Advanced Geolocation, Device Information & Camera Capture Tool with multiple themes and tunnel support",
       "url": "https://github.com/LeadRider/GeoSnap",
       "language": "HTML",
-      "stars": 1,
+      "stars": 0,
       "forks": 0,
       "open_issues": 0,
       "topics": [
@@ -30,7 +30,7 @@
         "social-engineering",
         "termux"
       ],
-      "updated_at": "2026-11-05T02:57:51Z",
+      "updated_at": "2026-12-14T09:31:24Z",
       "default_branch": "main"
     },
     {
