@@ -1,8 +1,44 @@
 {
   "owner": "LeadRider",
-  "generated_at": "2026-12-25T11:36:16.419256+00:00",
-  "total": 5,
+  "generated_at": "2026-12-26T11:01:22.351733+00:00",
+  "total": 8,
   "projects": [
+    {
+      "name": "ksu-modules-lh8n",
+      "description": "KernelSU-Next modules for TECNO POVA 5 Pro 5G (LH8n): RTL8812AU 88XXau autoload + NetHunter HID fix",
+      "url": "https://github.com/LeadRider/ksu-modules-lh8n",
+      "language": "Shell",
+      "stars": 1,
+      "forks": 0,
+      "open_issues": 0,
+      "topics": [],
+      "updated_at": "2026-12-26T07:04:30Z",
+      "default_branch": "main"
+    },
+    {
+      "name": "ksu-module-nethunter-hid",
+      "description": "KernelSU module: NetHunter HID /dev/hidg fix for LH8n (no DEVTMPFS)",
+      "url": "https://github.com/LeadRider/ksu-module-nethunter-hid",
+      "language": "Shell",
+      "stars": 0,
+      "forks": 0,
+      "open_issues": 0,
+      "topics": [],
+      "updated_at": "2026-12-25T12:01:44Z",
+      "default_branch": "main"
+    },
+    {
+      "name": "ksu-module-88xxau-rtl8812au",
+      "description": "KernelSU module: auto-load 88XXau (RTL8812AU/8811AU) for LH8n NetHunter",
+      "url": "https://github.com/LeadRider/ksu-module-88xxau-rtl8812au",
+      "language": "Shell",
+      "stars": 0,
+      "forks": 0,
+      "open_issues": 0,
+      "topics": [],
+      "updated_at": "2026-12-25T12:01:17Z",
+      "default_branch": "main"
+    },
     {
       "name": "GeoSnap",
       "description": "Advanced Geolocation, Device Information & Camera Capture Tool with multiple themes and tunnel support",
