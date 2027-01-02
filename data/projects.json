@@ -1,6 +1,6 @@
 {
   "owner": "LeadRider",
-  "generated_at": "2027-01-01T12:53:17.310351+00:00",
+  "generated_at": "2027-01-02T11:32:53.030290+00:00",
   "total": 5,
   "projects": [
     {
@@ -41,8 +41,29 @@
       "stars": 0,
       "forks": 0,
       "open_issues": 0,
-      "topics": [],
-      "updated_at": "2026-12-25T12:01:44Z",
+      "topics": [
+        "android",
+        "android-kernel",
+        "android-root",
+        "arm64",
+        "hid-device",
+        "hid-gadget",
+        "hid-gadget-driver",
+        "kali-nethunter",
+        "kernel-module",
+        "kernelsu",
+        "kernelsu-module",
+        "lh8n",
+        "linux-hid",
+        "linux-kernel",
+        "nethunter",
+        "systemless",
+        "tecno",
+        "tecno-pova-5-pro",
+        "usb-gadget",
+        "usb-hid"
+      ],
+      "updated_at": "2027-01-02T08:20:58Z",
       "default_branch": "main"
     },
     {
@@ -53,8 +74,29 @@
       "stars": 0,
       "forks": 0,
       "open_issues": 0,
-      "topics": [],
-      "updated_at": "2026-12-25T12:01:17Z",
+      "topics": [
+        "aircrack-ng",
+        "android",
+        "android-root",
+        "arm64",
+        "kali-nethunter",
+        "kernelsu",
+        "kernelsu-module",
+        "linux-driver",
+        "magisk-module",
+        "monitor-mode",
+        "nethunter",
+        "packet-injection",
+        "realtek",
+        "rtl8812au",
+        "rtl88xxau",
+        "tecno-pova-5-pro",
+        "usb-wifi",
+        "wifi-adapter",
+        "wifi-injection",
+        "wireless-driver"
+      ],
+      "updated_at": "2027-01-02T08:13:26Z",
       "default_branch": "main"
     },
     {
